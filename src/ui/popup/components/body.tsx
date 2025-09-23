@@ -6,7 +6,7 @@ import {withState, useState} from 'malevic/state';
 import type {ExtensionData, ExtensionActions, News as NewsObject} from '../../../definitions';
 import {DONATE_URL, HOMEPAGE_URL, MOBILE_URL, getHelpURL} from '../../../utils/links';
 import {getLocalMessage} from '../../../utils/locales';
-import {isMobile} from '../../../utils/platform';
+import {isMobile, isFirefox} from '../../../utils/platform';
 import {getDuration} from '../../../utils/time';
 import {TabPanel} from '../../controls';
 import {compose} from '../../utils';
@@ -74,7 +74,7 @@ function Body(props: BodyProps & {fonts: string[]} & {installation: {date: numbe
         return <PlusBody {...props} fonts={props.fonts} />;
     }
 
-    if (isMobile || props.data.settings.previewNewDesign) {
+    if (isMobile || (isFirefox && !__THUNDERBIRD__) || props.data.settings.previewNewDesign) {
         return <NewBody {...props} fonts={props.fonts} />;
     }
 

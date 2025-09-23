@@ -10,8 +10,12 @@ import {getFontList, saveFile} from '../utils';
 import Body from './components/body';
 import {fixNotClosingPopupOnNavigation} from './utils/issues';
 
+declare const __THUNDERBIRD__: boolean;
+
 function renderBody(data: ExtensionData, fonts: string[], installation: {date: number; version: string}, actions: ExtensionActions) {
-    if (data.settings.previewNewDesign) {
+    const shouldUsePreviewClasses = data.settings.previewNewDesign || (isFirefox && !__THUNDERBIRD__);
+    // Firefox should always expose the preview layout so the theme picker UI is available.
+    if (shouldUsePreviewClasses) {
         if (!document.documentElement.classList.contains('preview')) {
             document.documentElement.classList.add('preview');
         }
