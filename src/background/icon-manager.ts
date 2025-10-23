@@ -16,12 +16,12 @@ interface IconOptions {
 export default class IconManager {
     private static readonly ICON_PATHS = {
         activeDark: {
-            19: '../icons/dr_active_19.png',
-            38: '../icons/dr_active_38.png',
+            19: '../icons/bluewhale_19.png',
+            38: '../icons/bluewhale_38.png',
         },
         activeLight: {
-            19: '../icons/dr_active_light_19.png',
-            38: '../icons/dr_active_light_38.png',
+            19: '../icons/bluewhale_19.png',
+            38: '../icons/bluewhale_38.png',
         },
         // Temporary disable the gray icon
         /*
